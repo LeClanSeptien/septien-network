@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Septien Network</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07131c;color:#edf7f8;font-family:Arial,sans-serif}
+header{padding:22px 8%;border-bottom:1px solid #203744;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;color:#6de0e4}
+nav a{color:#b4c8d0;text-decoration:none;margin-left:20px;font-size:13px}
+.hero{padding:100px 10%;background:radial-gradient(ellipse at 85% 20%,#174151,transparent 55%)}
+.tag{color:#6de0e4;font-size:11px;letter-spacing:3px}
+h1{font-size:clamp(42px,7vw,72px);line-height:1.08;margin:20px 0}
+h1 span,h2 span{color:#6de0e4}
+p{color:#a7bbc4;line-height:1.8}
+.button{display:inline-block;background:#6de0e4;color:#07131c;padding:13px 20px;border-radius:5px;text-decoration:none;font-weight:bold;margin-top:15px}
+section.content{padding:55px 10%}
+h2{font-size:34px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:28px}
+.card{padding:23px;background:#0d202c;border:1px solid #203744;border-radius:8px;min-height:180px;transition:.2s}
+.card:hover{border-color:#6de0e4;transform:translateY(-3px)}
+.card .icon{font-size:25px;color:#6de0e4}
+.card h3{margin-bottom:5px}
+.card p{font-size:13px}
+.card a{color:#6de0e4;text-decoration:none;font-size:13px}
+.support{margin:20px 10% 60px;padding:25px;border:1px solid #315260;border-radius:8px}
+footer{padding:25px 8%;border-top:1px solid #203744;color:#829ba6;font-size:12px}
+@media(max-width:650px){header{padding:18px 5%;flex-wrap:wrap;gap:12px}nav a{margin-left:8px}.hero{padding:70px 7%}.grid{grid-template-columns:1fr 1fr}section.content{padding:45px 7%}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Septien Network ^▽^!</div>
+  <nav><a href="#univers">Univers</a><a href="#plateformes">Plateformes</a><a href="#soutien">Soutien</a></nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="tag">PORTAIL OFFICIEL DU LCS</div>
+  <h1>Bienvenue dans<br><span>Septien Network.</span></h1>
+  <p>Un univers, des histoires, des créations et une communauté.<br>Toutes les plateformes du Clan Septien réunies ici.</p>
+  <a class="button" href="#plateformes">Explorer le réseau ↓</a>
+</section>
+
+<section class="content" id="univers">
+  <div class="tag">01 / À PROPOS</div>
+  <h2>Un univers à <span>explorer.</span></h2>
+  <p>Bienvenue sur le portail central du Clan Septien, un univers original créé par Planche123. Cette page rassemble les différents espaces du projet.</p>
+</section>
+
+<section class="content" id="plateformes">
+  <div class="tag">02 / LE RÉSEAU</div>
+  <h2>Toutes les plateformes.</h2>
+  <p>Remplace les liens "#" par les adresses de tes plateformes.</p>
+  <div class="grid">
+    <article class="card"><div class="icon">▤</div><h3>Encyclopédie</h3><p>Personnages, pouvoirs et histoires.</p><a href="https://le-clan-septein.fandom.com/fr/">Visiter ↗</a></article>
+    <article class="card"><div class="icon">▶</div><h3>YouTube</h3><p>Vidéos et actualités LCS.</p><a href="https://www.youtube.com/@leclanseptienofficiel">Visiter ↗</a></article>
+    <article class="card"><div class="icon">◉</div><h3>Discord</h3><p>Le serveur communautaire.</p><a href="#">Ajouter le lien ↗</a></article>
+    <article class="card"><div class="icon">♫</div><h3>Musiques</h3><p>OST et créations sonores.</p><a href="#">Ajouter le lien ↗</a></article>
+    <article class="card"><div class="icon">◎</div><h3>Réseaux sociaux</h3><p>Suivre les nouveautés du projet.</p><a href="#">Ajouter le lien ↗</a></article>
+    <article class="card"><div class="icon">⌘</div><h3>Jeux LCS</h3><p>Jeux et prototypes en développement.</p><a href="#">Ajouter le lien ↗</a></article>
+  </div>
+</section>
+
+<section class="support" id="soutien">
+  <div class="tag">03 / SOUTIEN</div>
+  <h2>Soutenir le <span>Clan Septien.</span></h2>
+  <p>Une plateforme de dons séparée pourra être reliée ici ultérieurement.</p>
+  <a class="button" href="#">Espace soutien ↗</a>
+</section>
+</main>
+
+<footer>Septien Network ^▽^! · Créé par Planche123 · © <span id="year"></span></footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body>
+</html>
