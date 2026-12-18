@@ -1,513 +1,245 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#000000">
-  <meta name="description" content="Septien Network : explore l'univers du Clan Septien, ses personnages, ses jeux et sa communauté.">
-  <title>Septien Network ^▽^!</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Septien Network ^▽^!</title>
 
-  <style>
-    /* =================================
-       COULEURS : MODIFIE CES VALEURS
-       ================================= */
-    :root {
-      --fond: #000000;
-      --cartes: #111111;
-      --texte: #FFFFFF;
-      --secondaire: #CCCCCC;
-      --bordure: #FFFFFF;
-      --survol: #FFFFFF;
-      --texte-survol: #000000;
-    }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-    * {
-      box-sizing: border-box;
-    }
+body {
+    margin: 0;
+    padding: 30px 20px;
+    background: #080808;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
 
-    html {
-      scroll-behavior: smooth;
-    }
+header, main, footer {
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
 
+.site-name {
+    color: #aaa;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+header {
+    margin-bottom: 60px;
+}
+
+h1 {
+    margin-top: 45px;
+    margin-bottom: 15px;
+    font-size: clamp(40px, 8vw, 75px);
+    letter-spacing: -3px;
+}
+
+.intro {
+    color: #aaa;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.section-label {
+    margin: 45px 0 20px;
+    color: #888;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 15px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 180px;
+    padding: 25px;
+    background: #111;
+    border: 1px solid #383838;
+    color: white;
+    text-decoration: none;
+    transition: background .2s, border-color .2s, transform .2s;
+}
+
+.card:hover {
+    background: #1d1d1d;
+    border-color: white;
+    transform: translateY(-3px);
+}
+
+.card-label {
+    color: #999;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.card h2 {
+    margin: 25px 0 10px;
+    font-size: 23px;
+}
+
+.card p {
+    margin: 0;
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.arrow {
+    align-self: flex-end;
+    margin-top: 15px;
+    font-size: 24px;
+}
+
+footer {
+    margin-top: 70px;
+    padding-top: 20px;
+    border-top: 1px solid #292929;
+    color: #777;
+    font-size: 12px;
+}
+
+@media (max-width: 500px) {
     body {
-      margin: 0;
-      background: var(--fond);
-      color: var(--texte);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.6;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    header {
-      padding: 20px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-      border-bottom: 1px solid #444444;
-    }
-
-    .logo {
-      font-size: 21px;
-      font-weight: 900;
-      letter-spacing: 1px;
-    }
-
-    .logo span {
-      color: var(--secondaire);
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
-
-    nav a {
-      color: var(--secondaire);
-      font-size: 13px;
-      transition: color .2s;
-    }
-
-    nav a:hover {
-      color: var(--texte);
-    }
-
-    .hero {
-      padding: 105px 7%;
-      background: radial-gradient(
-        ellipse at 75% 30%,
-        #292929,
-        var(--fond) 70%
-      );
-      border-bottom: 1px solid #444444;
-    }
-
-    .tag {
-      color: var(--secondaire);
-      font-size: 11px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      font-size: clamp(44px, 8vw, 82px);
-      line-height: 1.05;
-      letter-spacing: -3px;
-      margin: 22px 0;
-    }
-
-    h1 span {
-      color: #888888;
-    }
-
-    .hero p {
-      max-width: 580px;
-      color: var(--secondaire);
-      font-size: 17px;
-    }
-
-    .button {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 13px 20px;
-      border: 1px solid var(--texte);
-      border-radius: 4px;
-      font-size: 13px;
-      font-weight: bold;
-      transition: .2s;
-    }
-
-    .button:hover {
-      background: var(--survol);
-      color: var(--texte-survol);
-    }
-
-    main {
-      padding: 55px 7%;
-    }
-
-    section {
-      margin-bottom: 65px;
-      scroll-margin-top: 25px;
-    }
-
-    .intro {
-      color: var(--secondaire);
-      max-width: 650px;
-    }
-
-    .section-title {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-
-    .section-title h2 {
-      font-size: 26px;
-      margin: 0;
-    }
-
-    .number {
-      color: #888888;
-      font-size: 12px;
-      letter-spacing: 2px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
+        padding: 25px 16px;
     }
 
     .card {
-      display: block;
-      background: var(--cartes);
-      border: 1px solid #444444;
-      border-radius: 7px;
-      padding: 23px;
-      min-height: 155px;
-      transition: border-color .2s, transform .2s;
+        min-height: 150px;
     }
-
-    .card:hover {
-      border-color: var(--bordure);
-      transform: translateY(-3px);
-    }
-
-    .icon {
-      color: var(--secondaire);
-      font-size: 11px;
-      letter-spacing: 1.5px;
-    }
-
-    .arrow {
-      float: right;
-      font-size: 16px;
-    }
-
-    .card h3 {
-      font-size: 19px;
-      margin: 12px 0 5px;
-    }
-
-    .card p {
-      font-size: 13px;
-      color: var(--secondaire);
-      margin: 0;
-    }
-
-    footer {
-      border-top: 1px solid #444444;
-      padding: 30px 7%;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 15px;
-      color: #888888;
-      font-size: 12px;
-    }
-
-    footer strong {
-      color: var(--texte);
-    }
-
-    @media (max-width: 700px) {
-      header {
-        padding: 18px 5%;
-      }
-
-      nav {
-        gap: 12px;
-      }
-
-      .hero {
-        padding: 75px 5%;
-      }
-
-      main {
-        padding: 40px 5%;
-      }
-
-      .grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
-
-      .card {
-        padding: 16px;
-      }
-
-      h1 {
-        letter-spacing: -2px;
-      }
-    }
-
-    @media (max-width: 400px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <a class="logo" href="#accueil">
-      SEPTIEN <span>NETWORK</span> ^▽^!
-    </a>
+<header>
+    <div class="site-name">Septien Network ^▽^!</div>
 
-    <nav>
-      <a href="#histoire">Histoire</a>
-      <a href="#personnages">Personnages</a>
-      <a href="#videos">YouTube</a>
-      <a href="#discord">Discord</a>
-      <a href="#jeux">Jeux LCS</a>
-    </nav>
-  </header>
+    <h1>Prêt à voyager ?</h1>
 
-  <div class="hero" id="accueil">
-    <div class="tag">Portail officiel du Clan Septien</div>
-
-    <h1>
-      Prêt à<br>
-      <span>voyager ?</span>
-    </h1>
-
-    <p>
-      Un univers à explorer, des histoires à découvrir,
-      des personnages à rencontrer et une communauté à rejoindre.
-      Choisis ta destination !
+    <p class="intro">
+        Explore l'univers du Clan Septien : ses histoires,
+        ses personnages, ses créations et sa communauté.
     </p>
+</header>
 
-    <a class="button" href="#destinations">
-      EXPLORER LE RÉSEAU ↗
-    </a>
-  </div>
+<main>
 
-  <main>
+    <div class="section-label">01 / CHOISIS TA DESTINATION</div>
 
-    <section id="destinations">
-      <div class="section-title">
-        <span class="number">01 /</span>
-        <h2>Choisis ta destination</h2>
-      </div>
+    <div class="grid">
 
-      <p class="intro">
-        Bienvenue sur le portail central du Clan Septien,
-        un univers original créé par Planche123.
-        Toutes les destinations sont réunies ici.
-      </p>
-    </section>
-
-    <section id="histoire">
-      <div class="section-title">
-        <span class="number">02 /</span>
-        <h2>L'histoire du Clan Septien</h2>
-      </div>
-
-      <div class="grid">
-        <a
-          class="card"
-          href="https://wiki-le-clan-septien-officiel.fandom.com/fr/wiki/Wiki_Wiki_Le_Clan_Septien_Officiel"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <div class="icon">
-            WIKI / HISTOIRE <span class="arrow">↗</span>
-          </div>
-          <h3>Découvrir le Clan</h3>
-          <p>
-            Découvre l'histoire et l'univers du Clan Septien
-            dans notre wiki officiel.
-          </p>
-        </a>
-      </div>
-    </section>
-
-    <section id="personnages">
-      <div class="section-title">
-        <span class="number">03 /</span>
-        <h2>Encyclopédie des personnages</h2>
-      </div>
-
-      <div class="grid">
-        <a
-          class="card"
-          href="https://encyclopedie-des-personnages-clan-septien.fandom.com/fr/wiki/Wiki_Encyclop%C3%A9die_des_personnages_%28clan_septien%29"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <div class="icon">
-            WIKI / PERSONNAGES <span class="arrow">↗</span>
-          </div>
-          <h3>Envie de découvrir nos persos ?</h3>
-          <p>
-            Explore leurs apparences, leurs pouvoirs,
-            leurs histoires et leurs relations.
-          </p>
-        </a>
-      </div>
-    </section>
-
-    <section id="videos">
-      <div class="section-title">
-        <span class="number">04 /</span>
-        <h2>Vidéos et actualités</h2>
-      </div>
-
-      <div class="grid">
-        <a
-          class="card"
-          href="https://www.youtube.com/@LeClanSeptienofficiel"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <div class="icon">
-            YOUTUBE <span class="arrow">↗</span>
-          </div>
-          <h3>Chaîne officielle</h3>
-          <p>
-            Retrouve les vidéos, les actualités
-            et les contenus du Clan Septien.
-          </p>
-        </a>
-      </div>
-    </section>
-
-    <section id="discord">
-      <div class="section-title">
-        <span class="number">05 /</span>
-        <h2>Rejoins la communauté</h2>
-      </div>
-
-      <p class="intro">
-        Choisis ton espace et rejoins le réseau du Clan Septien.
-      </p>
-
-      <div class="grid">
-
-        <a
-          class="card"
-          href="https://discord.gg/rwzWrJXJM"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <div class="icon">
-            DISCORD / COMMUNAUTÉ <span class="arrow">↗</span>
-          </div>
-          <h3>Communauté</h3>
-          <p>Rejoins la communauté du Clan Septien.</p>
+        <a class="card" href="https://wiki-le-clan-septien-officiel.fandom.com/fr/wiki/Wiki_Wiki_Le_Clan_Septien_Officiel" target="_blank" rel="noopener noreferrer">
+            <span class="card-label">WIKI / HISTOIRE</span>
+            <div>
+                <h2>L'histoire du Clan Septien</h2>
+                <p>Découvre l'histoire et les aventures du Clan Septien.</p>
+            </div>
+            <span class="arrow">↗</span>
         </a>
 
-        <a
-          class="card"
-          href="https://discord.gg/s9G9ZdN8w"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <div class="icon">
-            DISCORD / LIVE <span class="arrow">↗</span>
-          </div>
-          <h3>Live</h3>
-          <p>Retrouve l'espace consacré aux lives.</p>
+        <a class="card" href="https://encyclopedie-des-personnages-clan-septien.fandom.com/fr/wiki/Wiki_Encyclop%C3%A9die_des_personnages_(clan_septien)" target="_blank" rel="noopener noreferrer">
+            <span class="card-label">WIKI / PERSONNAGES</span>
+            <div>
+                <h2>Encyclopédie des personnages</h2>
+                <p>Retrouve les personnages, leurs pouvoirs et leurs secrets.</p>
+            </div>
+            <span class="arrow">↗</span>
         </a>
 
-        <a
-          class="card"
-          href="https://discord.gg/ZtWe65CGt"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <div class="icon">
-            DISCORD / STYLE <span class="arrow">↗</span>
-          </div>
-          <h3>Style</h3>
-          <p>Découvre l'espace Style.</p>
+        <a class="card" href="https://www.youtube.com/@LeClanSeptienofficiel" target="_blank" rel="noopener noreferrer">
+            <span class="card-label">VIDÉOS / ACTUALITÉS</span>
+            <div>
+                <h2>YouTube</h2>
+                <p>Découvre les vidéos et les nouveautés du projet.</p>
+            </div>
+            <span class="arrow">↗</span>
         </a>
 
-        <a
-          class="card"
-          href="https://discord.gg/Z2GrURPzf"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <div class="icon">
-            DISCORD / EMOJI <span class="arrow">↗</span>
-          </div>
-          <h3>Emoji</h3>
-          <p>Retrouve l'espace Emoji.</p>
+        <a class="card" href="albums.html">
+            <span class="card-label">MUSIQUE / ALBUMS</span>
+            <div>
+                <h2>Nos albums</h2>
+                <p>Explore les albums musicaux du Clan Septien.</p>
+            </div>
+            <span class="arrow">↗</span>
         </a>
 
-      </div>
-    </section>
-
-    <section id="jeux">
-      <div class="section-title">
-        <span class="number">06 /</span>
-        <h2>Les jeux du Clan Septien</h2>
-      </div>
-
-      <div class="grid">
-        <a
-          class="card"
-          href="https://scratch.mit.edu/studios/52261869/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <div class="icon">
-            JEUX LCS <span class="arrow">↗</span>
-          </div>
-          <h3>Nos projets sur Scratch</h3>
-          <p>
-            Explore les jeux et les prototypes du Clan Septien.
-          </p>
+        <a class="card" href="https://discord.gg/rwzWrJXJM" target="_blank" rel="noopener noreferrer">
+            <span class="card-label">DISCORD / COMMUNAUTÉ</span>
+            <div>
+                <h2>Communauté</h2>
+                <p>Rencontre les membres et rejoins le serveur principal.</p>
+            </div>
+            <span class="arrow">↗</span>
         </a>
-      </div>
-    </section>
 
-    <section id="boutique">
-      <div class="section-title">
-        <span class="number">07 /</span>
-        <h2>La boutique</h2>
-      </div>
-
-      <div class="grid">
-        <a
-          class="card"
-          href="https://www.vinted.fr/member/3214940842-leclanseptien"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <div class="icon">
-            BOUTIQUE <span class="arrow">↗</span>
-          </div>
-          <h3>Vinted LCS</h3>
-          <p>Découvre les articles disponibles.</p>
+        <a class="card" href="https://discord.gg/s9G9ZdN8w" target="_blank" rel="noopener noreferrer">
+            <span class="card-label">DISCORD / LIVE</span>
+            <div>
+                <h2>Live</h2>
+                <p>Retrouve l'espace communautaire consacré aux lives.</p>
+            </div>
+            <span class="arrow">↗</span>
         </a>
-      </div>
-    </section>
 
-  </main>
+        <a class="card" href="https://discord.gg/ZtWe65CGt" target="_blank" rel="noopener noreferrer">
+            <span class="card-label">DISCORD / STYLE</span>
+            <div>
+                <h2>Style</h2>
+                <p>Retrouve le serveur consacré au style.</p>
+            </div>
+            <span class="arrow">↗</span>
+        </a>
 
-  <footer>
-    <strong>SEPTIEN NETWORK ^▽^!</strong>
-    <span>Le Clan Septien · Créé par Planche123</span>
-    <span>© <span id="year"></span></span>
-  </footer>
+        <a class="card" href="https://discord.gg/Z2GrURPzf" target="_blank" rel="noopener noreferrer">
+            <span class="card-label">DISCORD / EMOJI</span>
+            <div>
+                <h2>Emoji</h2>
+                <p>Découvre l'espace consacré aux emojis.</p>
+            </div>
+            <span class="arrow">↗</span>
+        </a>
 
-  <script>
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-  </script>
+        <a class="card" href="https://scratch.mit.edu/studios/52261869/" target="_blank" rel="noopener noreferrer">
+            <span class="card-label">JEUX / CRÉATIONS</span>
+            <div>
+                <h2>Les jeux du Clan Septien</h2>
+                <p>Joue aux créations et aux jeux du Clan Septien sur Scratch.</p>
+            </div>
+            <span class="arrow">↗</span>
+        </a>
+
+        <a class="card" href="https://www.vinted.fr/member/3214940842-leclanseptien" target="_blank" rel="noopener noreferrer">
+            <span class="card-label">BOUTIQUE / OBJETS</span>
+            <div>
+                <h2>La boutique</h2>
+                <p>Retrouve la boutique du Clan Septien sur Vinted.</p>
+            </div>
+            <span class="arrow">↗</span>
+        </a>
+
+    </div>
+
+</main>
+
+<footer>
+    Septien Network — Le Clan Septien
+</footer>
 
 </body>
 </html>
